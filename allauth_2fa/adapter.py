@@ -38,8 +38,8 @@ class OTPAdapter(DefaultAccountAdapter):
             redirect_url = self.get_2fa_authenticate_url(request)
             raise ImmediateHttpResponse(response=HttpResponseRedirect(redirect_url))
 
-        # Otherwise defer to the original allauth adapter.
-        return super().login(request, user)
+        # Otherwise let allauth proceed to adapter.login() once.
+        return None
 
     def get_2fa_authenticate_url(self, request: HttpRequest) -> str:
         """
